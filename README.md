@@ -16,7 +16,7 @@
 
 [设计过程与五张作者原片](.agents/skills/floorplan-furnishing/examples/jianshan-hotel/guide.md) · [两层平面 DXF](.agents/skills/floorplan-furnishing/examples/jianshan-hotel/plans/n39.dxf) · [窗席局部 SKP](.agents/skills/floorplan-furnishing/examples/jianshan-hotel/model/window.skp) · [局部剖开鸟瞰](.agents/skills/floorplan-furnishing/examples/jianshan-hotel/study/cutaway.png)
 
-本地解压后，双击 [案例页](.agents/skills/floorplan-furnishing/examples/jianshan-hotel/index.html) 浏览。也可以直接说「用 $floorplan-furnishing 打开见山酒店案例，给我看从餐厅窗案望出去的那张图」。看案例无需安装依赖。整店模型和其余效果图未打包。
+本地解压后，双击 [案例页](.agents/skills/floorplan-furnishing/examples/jianshan-hotel/index.html) 浏览。也可以直接说「用 $floorplan-furnishing 打开案例，给我看从餐厅窗案望出去的那张图」。看案例无需安装依赖。
 
 ## 在 Codex 中开始
 
