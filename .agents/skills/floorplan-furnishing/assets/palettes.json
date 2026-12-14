@@ -1,0 +1,346 @@
+{
+  "natural-oak": {
+    "label": "自然木",
+    "summary": "暖白墙面搭配浅橡木和鼠尾草绿。庭院用浅砂岩色，木作延伸到室外长凳。",
+    "swatches": [
+      "#f1eae0",
+      "#d8b78a",
+      "#bf9058",
+      "#738363",
+      "#c5b49b"
+    ],
+    "floor": [
+      "e8cda8",
+      "ccaa77",
+      "dfc49c",
+      "92704e"
+    ],
+    "floor_module": [
+      1.45,
+      0.18,
+      0.0018,
+      0.5
+    ],
+    "paving": [
+      "cdbc9f",
+      "e0d1bb",
+      "d1c0a8",
+      "8d816e"
+    ],
+    "paving_module": [
+      0.6,
+      0.3,
+      0.003,
+      0.5
+    ],
+    "step": [
+      "aa9479",
+      "c5b49b",
+      "83735f"
+    ],
+    "step_module": [
+      0.6,
+      0.3,
+      0.003,
+      0.5
+    ],
+    "oak_light": "d6b481",
+    "walnut": [
+      "8f643e",
+      "b78954"
+    ],
+    "pine": [
+      "ba854e",
+      "d4ab74"
+    ],
+    "counter": [
+      "d6cbbb",
+      "ece1ca"
+    ],
+    "case": "c2aaa0",
+    "feet": "594432",
+    "sofa_light": "a6b395",
+    "seat": [
+      "bb764d",
+      "d9a06b"
+    ],
+    "cushion": [
+      "b4bd9f",
+      "ebebda"
+    ],
+    "runner": [
+      "698265",
+      "a6ad73"
+    ],
+    "trim": "f2dbac",
+    "water": [
+      "507773",
+      "80b9ac"
+    ],
+    "garden": [
+      "68543d",
+      "8d9855"
+    ],
+    "sun": "fff0d6",
+    "sky": "e5effc",
+    "roughness": 0.66
+  },
+  "modern-minimal": {
+    "label": "现代简约",
+    "summary": "矿物灰大板与雾白墙面连续铺陈，深石墨织物和黑色桌腿勾出家具轮廓。",
+    "swatches": [
+      "#f3f3f2",
+      "#c5c6c3",
+      "#937e6c",
+      "#485561",
+      "#9b9e9c"
+    ],
+    "floor": [
+      "d3d3cf",
+      "bcbdb9",
+      "cacbc7",
+      "898b8a"
+    ],
+    "floor_module": [
+      0.9,
+      0.9,
+      0.0018,
+      0
+    ],
+    "paving": [
+      "b0b2af",
+      "959b99",
+      "adb0ac",
+      "626865"
+    ],
+    "paving_module": [
+      0.8,
+      0.8,
+      0.0035,
+      0
+    ],
+    "step": [
+      "717b7c",
+      "899394",
+      "4f5151"
+    ],
+    "step_module": [
+      0.8,
+      0.4,
+      0.0035,
+      0
+    ],
+    "oak_light": "b6a68e",
+    "walnut": [
+      "49403d",
+      "6e5649"
+    ],
+    "pine": [
+      "898681",
+      "afa79e"
+    ],
+    "counter": [
+      "cdcecc",
+      "e6e7e3"
+    ],
+    "case": "d0d1ce",
+    "feet": "262c32",
+    "sofa_light": "728495",
+    "seat": [
+      "656462",
+      "a4a09a"
+    ],
+    "cushion": [
+      "aaaeb2",
+      "e6e6e7"
+    ],
+    "runner": [
+      "394651",
+      "646d77"
+    ],
+    "trim": "bcbdbd",
+    "water": [
+      "436478",
+      "97b7c3"
+    ],
+    "garden": [
+      "454b43",
+      "738165"
+    ],
+    "sun": "fff9f0",
+    "sky": "e2eeff",
+    "roughness": 0.51
+  },
+  "contemporary-chinese": {
+    "label": "当代中式",
+    "summary": "米灰墙面和深木坐具构成明暗层次，院中青灰石板与墨绿水色呼应。",
+    "swatches": [
+      "#efeadd",
+      "#af8c69",
+      "#694531",
+      "#355e57",
+      "#667472"
+    ],
+    "floor": [
+      "c6a57b",
+      "9c7958",
+      "bfa17d",
+      "644f37"
+    ],
+    "floor_module": [
+      1.8,
+      0.22,
+      0.00195,
+      0.5
+    ],
+    "paving": [
+      "83938e",
+      "6c7675",
+      "8b9590",
+      "48504f"
+    ],
+    "paving_module": [
+      0.68,
+      0.34,
+      0.0035,
+      0.5
+    ],
+    "step": [
+      "636b6c",
+      "808c8a",
+      "464f4f"
+    ],
+    "step_module": [
+      0.68,
+      0.34,
+      0.0035,
+      0.5
+    ],
+    "oak_light": "a57850",
+    "walnut": [
+      "362524",
+      "764d35"
+    ],
+    "pine": [
+      "4f3121",
+      "85593a"
+    ],
+    "counter": [
+      "c9c1ad",
+      "e7e0cc"
+    ],
+    "case": "a39176",
+    "feet": "392b28",
+    "sofa_light": "678483",
+    "seat": [
+      "98533a",
+      "c88a5c"
+    ],
+    "cushion": [
+      "e2cfaf",
+      "f4eddb"
+    ],
+    "runner": [
+      "24483f",
+      "5d7864"
+    ],
+    "trim": "d3b880",
+    "water": [
+      "284f4d",
+      "638e83"
+    ],
+    "garden": [
+      "3e4937",
+      "61794c"
+    ],
+    "sun": "ffebcd",
+    "sky": "dceaf6",
+    "roughness": 0.58
+  },
+  "coastal": {
+    "label": "滨海浅色",
+    "summary": "漂白木色托起灰蓝织物和亚麻色坐席。浅色铺地降低庭院与室内的亮度差。",
+    "swatches": [
+      "#f3f3ec",
+      "#ded4bd",
+      "#c6ac86",
+      "#507c94",
+      "#dbc9aa"
+    ],
+    "floor": [
+      "eee5cc",
+      "d5c7ae",
+      "e2d8c2",
+      "ad9e82"
+    ],
+    "floor_module": [
+      1.8,
+      0.21,
+      0.0019,
+      0.5
+    ],
+    "paving": [
+      "e4d4ba",
+      "d7caaa",
+      "eee0c8",
+      "9a8e74"
+    ],
+    "paving_module": [
+      0.5,
+      0.25,
+      0.0035,
+      0.5
+    ],
+    "step": [
+      "bea381",
+      "d4c2a9",
+      "967a60"
+    ],
+    "step_module": [
+      0.5,
+      0.25,
+      0.0035,
+      0.5
+    ],
+    "oak_light": "dfcba4",
+    "walnut": [
+      "8a6c4f",
+      "b09671"
+    ],
+    "pine": [
+      "b59978",
+      "d6c3a3"
+    ],
+    "counter": [
+      "d9dbd8",
+      "f5f0e5"
+    ],
+    "case": "c2c7c4",
+    "feet": "58686b",
+    "sofa_light": "8eb4c5",
+    "seat": [
+      "b6a180",
+      "dec39f"
+    ],
+    "cushion": [
+      "b4cccd",
+      "e8f1ec"
+    ],
+    "runner": [
+      "597f8f",
+      "99bdc1"
+    ],
+    "trim": "e1d8b4",
+    "water": [
+      "4b8692",
+      "a6d2ce"
+    ],
+    "garden": [
+      "667346",
+      "a3b56c"
+    ],
+    "sun": "fffbec",
+    "sky": "daedff",
+    "roughness": 0.62
+  }
+}

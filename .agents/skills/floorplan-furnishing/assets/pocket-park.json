@@ -1,0 +1,338 @@
+{
+  "scenario": "landscape",
+  "units": "mm",
+  "boundary": [
+    [
+      0,
+      0
+    ],
+    [
+      30000,
+      0
+    ],
+    [
+      30000,
+      14800
+    ],
+    [
+      25500,
+      18200
+    ],
+    [
+      0,
+      18200
+    ]
+  ],
+  "grade": {
+    "origin": [
+      0,
+      0,
+      200
+    ],
+    "rise_per_mm": [
+      0.012,
+      -0.005
+    ],
+    "basis": "方案坡面，需结合测绘和接驳点复核。"
+  },
+  "entries": {
+    "west": [
+      0,
+      8000
+    ],
+    "east": [
+      30000,
+      8000
+    ]
+  },
+  "stops": {
+    "junction": [
+      14000,
+      8000
+    ],
+    "rest": [
+      14000,
+      12800
+    ]
+  },
+  "opening_review": {
+    "count": 0,
+    "basis": "东西两个入口均开放，无门扇。"
+  },
+  "surfaces": [
+    {
+      "id": "walk",
+      "kind": "paving",
+      "polygon": [
+        [
+          0,
+          6800
+        ],
+        [
+          30000,
+          6800
+        ],
+        [
+          30000,
+          9200
+        ],
+        [
+          0,
+          9200
+        ]
+      ],
+      "thickness_mm": 100,
+      "label": "东西主路"
+    },
+    {
+      "id": "rest-court",
+      "kind": "paving",
+      "polygon": [
+        [
+          12500,
+          9200
+        ],
+        [
+          16300,
+          9200
+        ],
+        [
+          16300,
+          14200
+        ],
+        [
+          12500,
+          14200
+        ]
+      ],
+      "thickness_mm": 100,
+      "label": "休息平台"
+    },
+    {
+      "id": "flower-garden",
+      "kind": "planting",
+      "polygon": [
+        [
+          16600,
+          10100
+        ],
+        [
+          22500,
+          10200
+        ],
+        [
+          25600,
+          12200
+        ],
+        [
+          22100,
+          14800
+        ],
+        [
+          17300,
+          14400
+        ]
+      ],
+      "thickness_mm": 100
+    },
+    {
+      "id": "rain-garden",
+      "kind": "water",
+      "polygon": [
+        [
+          5100,
+          10900
+        ],
+        [
+          8500,
+          10600
+        ],
+        [
+          10000,
+          12300
+        ],
+        [
+          8200,
+          14300
+        ],
+        [
+          5000,
+          13700
+        ]
+      ],
+      "thickness_mm": 80,
+      "water_level_mm": 135
+    },
+    {
+      "id": "meadow",
+      "kind": "lawn",
+      "polygon": [
+        [
+          16500,
+          700
+        ],
+        [
+          26900,
+          700
+        ],
+        [
+          26900,
+          4900
+        ],
+        [
+          16500,
+          4900
+        ]
+      ],
+      "thickness_mm": 100
+    }
+  ],
+  "objects": [
+    {
+      "id": "retained-tree",
+      "kind": "tree",
+      "at": [
+        5600,
+        3900
+      ],
+      "radius_mm": 2200,
+      "trunk_radius_mm": 210,
+      "height_mm": 7500,
+      "retained": true,
+      "protection_radius_mm": 2000
+    },
+    {
+      "id": "border-shrub",
+      "kind": "shrub",
+      "at": [
+        19800,
+        12200
+      ],
+      "radius_mm": 750,
+      "height_mm": 1150
+    },
+    {
+      "id": "rest-bench",
+      "kind": "bench",
+      "at": [
+        15250,
+        12500
+      ],
+      "size_mm": [
+        550,
+        1900
+      ],
+      "height_mm": 460,
+      "service_route": "to-rest",
+      "max_access_gap_mm": 450,
+      "access_width_mm": 800
+    },
+    {
+      "id": "lawn-tree",
+      "kind": "tree",
+      "at": [
+        22000,
+        2700
+      ],
+      "radius_mm": 1650,
+      "trunk_radius_mm": 120,
+      "height_mm": 4500
+    }
+  ],
+  "routes": [
+    {
+      "id": "from-west",
+      "from": "west",
+      "to": "junction",
+      "points": [
+        [
+          0,
+          8000
+        ],
+        [
+          14000,
+          8000
+        ]
+      ],
+      "clear_width_mm": 1800,
+      "max_grade": 0.03,
+      "max_cross_grade": 0.02,
+      "label": "西入口至分岔"
+    },
+    {
+      "id": "to-east",
+      "from": "junction",
+      "to": "east",
+      "points": [
+        [
+          14000,
+          8000
+        ],
+        [
+          30000,
+          8000
+        ]
+      ],
+      "clear_width_mm": 1800,
+      "max_grade": 0.03,
+      "max_cross_grade": 0.02,
+      "label": "分岔至东入口"
+    },
+    {
+      "id": "to-rest",
+      "from": "junction",
+      "to": "rest",
+      "points": [
+        [
+          14000,
+          8000
+        ],
+        [
+          14000,
+          12800
+        ]
+      ],
+      "clear_width_mm": 1200,
+      "max_grade": 0.03,
+      "max_cross_grade": 0.02,
+      "label": "花境休息支路"
+    }
+  ],
+  "levels": [
+    {
+      "id": "west-level",
+      "at": [
+        0,
+        8000
+      ]
+    },
+    {
+      "id": "east-level",
+      "at": [
+        30000,
+        8000
+      ]
+    }
+  ],
+  "drains": [
+    {
+      "id": "court-runoff",
+      "points": [
+        [
+          15500,
+          9800
+        ],
+        [
+          14200,
+          12000
+        ]
+      ],
+      "outlet": "拟设收水点，出口和水位待现场核实。"
+    }
+  ],
+  "assumptions": [
+    "两端入口沿主路相连，从中部分路到花境旁的休息点，西南侧保留现状树。",
+    "本例按 1.8 米主路、1.2 米支路与 2% 横坡上限核对。实际坡度和树木保护范围以测绘及项目依据为准。"
+  ],
+  "title": "穿行主路与花境休息点"
+}

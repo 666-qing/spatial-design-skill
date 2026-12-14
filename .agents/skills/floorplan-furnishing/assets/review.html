@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · 方案核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#1a3832;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1440px;margin:auto;padding:3vw 4vw}header,nav,.tools,.summary{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{justify-content:space-between;border-bottom:1px solid #bdc9c1;padding-bottom:22px}
+h1{font:600 clamp(26px,3vw,42px)/1.4 "Songti SC",SimSun,serif;margin:4px 0}small{font-size:13px;color:#537269;letter-spacing:.08em}
+a,button{font:inherit;cursor:pointer;text-decoration:none;color:inherit}a,nav button{padding:7px 14px;border:1px solid #acbfb6;border-radius:5px;background:transparent}a:first-child{background:#194d41;color:white;border-color:#194d41}
+.summary{font-size:14px;gap:0;color:#49635a}.summary span+span:before{content:"·";margin:0 10px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,27%);gap:2.8vw;margin:25px 0}
+.tools{gap:18px;font-size:14px;margin-bottom:16px}label{cursor:pointer}input{accent-color:#18594c;vertical-align:middle}button:focus-visible,a:focus-visible{outline:3px solid #b75731}
+#sheet{background:#fffefa;border:1px solid #d8dfd7;overflow:hidden}svg{display:block;width:100%;height:clamp(360px,60vh,820px)}
+#sheet.hide-image .underlay,#sheet.hide-new .ground,#sheet.hide-new .objects,#sheet.hide-new .routes,#sheet.hide-base .base,#sheet.hide-area .overlay{display:none}
+.overlay{fill:#588f88;fill-opacity:.22;stroke:none;pointer-events:none}.focus{stroke:#cd4318!important;stroke-width:3.2px!important;vector-effect:non-scaling-stroke;fill-opacity:.55!important}
+aside{max-height:calc(60vh + 44px);overflow-y:auto;padding-right:8px}h2{font-weight:600;font-size:17px;margin:0 0 8px}#checks h2{margin-top:23px}
+.entry{background:none;width:100%;border:0;border-bottom:1px solid #d9dfd9;display:flex;justify-content:space-between;text-align:left;gap:12px;padding:9px 4px;font-size:14px}
+.entry span{overflow-wrap:anywhere}.entry b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.entry:hover,.entry[aria-pressed=true]{color:#8f3919;background:#f7e6d7}
+p,li{font-size:14px;color:#4e635d}ul{padding-left:1.3em}section p{margin:10px 0}.note{border-top:1px solid #bdc9c1;padding:18px 0}
+@media(max-width:820px){article{display:block}main{padding:20px}aside{max-height:none;margin-top:18px}svg{height:auto;min-height:230px}.tools{gap:8px}}
+@media print{body{background:white}nav,.tools,section p{display:none}article{grid-template-columns:2fr 1fr}aside{max-height:none;overflow:visible}svg{height:auto}.entry{padding:3px;font-size:11px}}
+details{padding:14px 0;border-top:1px solid #bdc9c1}summary{cursor:pointer;font-weight:600}
+table{margin-top:10px;width:min(720px,100%);font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;font-size:14px}
+caption{color:#4e635d;text-align:left;padding-bottom:10px}th,td{border-bottom:1px solid #d9dfd9;padding:6px 2px}td:first-child,th:first-child{text-align:left}
+#yard{margin-top:20px}.locate{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:#f5f4ee;padding:4px 0 9px}.locate button{border:1px solid #baccbf;background:#fffefa;padding:4px 10px;border-radius:4px;font-size:14px}.locate:empty{display:none}
+#sheet:not(.hide-image) .ground{opacity:.50}
+@media(max-width:820px){aside{max-height:45vh;overflow:auto}table{font-size:12px}section p{font-size:13px}}
+@media print{.locate{display:none}aside{max-height:none;overflow:visible}}
+</style>
+<main><header><div><small>$mode　/　方案核对</small><h1>$title</h1><div class="summary">$summary</div></div>
+<nav><a href="$drawing" download>获取 CAD</a>$frame_link<a href="preview.svg">打开线稿</a><button onclick="window.print()">打印</button></nav></header>
+<article><section><div class="tools"><label><input type="checkbox" checked data-layer="base"> 基础边界</label><label><input type="checkbox" checked data-layer="new"> 布置</label><label><input type="checkbox" data-layer="area"> $legend</label>$underlay_switch</div>
+<div id="sheet" class="hide-area hide-image">$svg</div><p>点选清单可在图上定位，再点一次取消。色带表示本方案声明的检查范围，实际尺寸以 CAD 为准。</p></section>
+<aside><div class="locate"></div><h2 id="list">$label</h2>$inventory$checks</aside></article>
+$comparison<div class="note"><h2>设计依据与待确认项</h2><ul>$notes</ul><p>核验明细见同目录的 layout-check.json。继续修改时请保留整个方案目录。</p></div></main>
+<script>
+const sheet=document.getElementById("sheet");
+const aside=document.querySelector("aside");
+if(aside.querySelectorAll(".entry").length>10){
+  const tab=aside.querySelector(".locate");
+  for(const [id,txt] of [["list","清单"],["yard","庭院"],["checks","通道与净空"]]){
+    const node=document.getElementById(id);
+    if(!node) continue;
+    const button=document.createElement("button");
+    button.textContent=txt;
+    button.onclick=()=>{aside.scrollTop+=node.getBoundingClientRect().top-aside.getBoundingClientRect().top-tab.offsetHeight;};
+    tab.appendChild(button);
+  }
+}
+for(const box of document.querySelectorAll("[data-layer]")){
+  const svg=sheet.querySelector("svg");
+  const frame=svg.getAttribute("viewBox");
+  box.onchange=()=>{
+    sheet.classList.toggle("hide-"+box.dataset.layer,!box.checked);
+    if(box.dataset.layer==="image"){
+      svg.setAttribute("viewBox",frame);
+      if(box.checked){
+        const b=svg.getBBox(), p=Math.max(b.width,b.height)*0.015;
+        svg.setAttribute("viewBox",[b.x-p,b.y-p,b.width+2*p,b.height+2*p].join(" "));
+      }
+    }
+  };
+}
+for(const entry of document.querySelectorAll(".entry")){
+  entry.onclick=()=>{
+    const on=entry.getAttribute("aria-pressed")!=="true";
+    document.querySelectorAll(".entry").forEach(b=>b.setAttribute("aria-pressed","false"));
+    entry.setAttribute("aria-pressed",String(on));
+    if(on){
+      const box=document.querySelector('[data-layer="new"]');
+      box.checked=true;box.onchange();
+      if(entry.closest("#checks")){
+        const area=document.querySelector('[data-layer="area"]');
+        area.checked=true;area.onchange();
+      }
+    }
+    sheet.querySelectorAll("[data-feature]").forEach(el=>el.classList.toggle("focus",on&&el.dataset.feature===entry.dataset.key));
+  };
+}
+</script></html>

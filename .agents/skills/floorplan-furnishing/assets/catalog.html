@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空间设计 · 构件目录</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 system-ui,'Microsoft YaHei',sans-serif;color:#183d35;margin:auto;padding:3vw 5vw;background:#f6f5ef;max-width:1420px}
+h1{font:600 36px/1.35 SimSun,serif;margin:12px 0}p,code{color:#566861}nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:20px 0}select,input{font:inherit;padding:9px 12px;border:1px solid #b9c6ba;border-radius:5px;background:white;color:inherit}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(204px,100%),1fr));gap:16px}article{padding:16px;background:#fffefa;border:1px solid #d2d9ce}svg{width:100%;height:132px;fill:none;stroke:#945131;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:17px;margin:15px 0 4px}code{font-size:13px}article[data-group="户外"] svg{stroke:#31664b}@media(max-width:600px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}article{padding:9px;font-size:12px}h2{font-size:15px}svg{height:109px}input{max-width:100%}}
+</style>
+<h1>构件目录</h1>
+<p>选中合适的尺寸，把下方代号告诉 Agent。图标按各自大小缩放，宽、深、高均为试排值。圆形符号按直径和高度标注。</p>
+<nav><select aria-label="类别"><option value="">全部分类</option><!--groups--></select><input aria-label="搜索" type="search" placeholder="名称、尺寸或代号"><output></output></nav>
+<main><!--cards--></main>
+<script>
+const menu=document.querySelector('select'),find=document.querySelector('input')
+function filter(){
+ let count=0
+ for(const node of document.querySelectorAll('article')){
+   node.hidden=(menu.value && node.dataset.group!==menu.value)||!node.textContent.toLowerCase().includes(find.value.trim().toLowerCase())
+   if(!node.hidden)count++
+ }
+ document.querySelector('output').value=count+' 项'
+}
+menu.onchange=filter
+find.oninput=filter
+filter()
+</script></html>

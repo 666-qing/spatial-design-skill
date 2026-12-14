@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · 空间比选</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b3e35;background:#f5f4ee;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;width:min(92vw,1440px);padding:3.4vw 0}h1,h2{font:600 clamp(28px,3.4vw,48px)/1.35 SimSun,serif;margin:10px 0}h2{font-size:25px;margin:10px 0 16px}
+small{color:#537064;font-size:13px;font-weight:500}a{color:inherit;text-underline-offset:4px}a:hover{color:#a54423}
+header,nav{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header{border-bottom:1px solid #bdc9c1;padding-bottom:12px;min-height:40px}
+header:first-child small{letter-spacing:.07em}p{color:#465d52;margin:7px 0 14px}strong,span{color:#a24d29;font-size:13px;font-weight:600}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2.4vw;margin:25px 0}
+.card{display:flex;flex-direction:column;min-width:0}.card img{display:block;width:100%;height:clamp(215px,22vw,360px);object-fit:contain;background:#fffefa;border:1px solid #d1dacd;padding:10px}
+.card p{padding-top:8px}.card details{margin-top:auto}.card nav{margin-top:18px;justify-content:flex-start;gap:18px;font-size:14px}
+nav a:first-child{color:white;background:#204e42;text-decoration:none;padding:7px 14px;border-radius:4px}
+summary{cursor:pointer}details{font-size:14px;overflow-wrap:anywhere}.metrics{overflow:auto;margin-bottom:18px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:9px 10px;border-bottom:1px solid #ccd6cb;text-align:right}th{background:#e5eae2}th:first-child,td:first-child{text-align:left}
+footer{font-size:14px;color:#496357;border-top:1px solid #bdc9c1;margin:25px 0;padding-top:12px}
+@media(max-width:750px){main{width:89vw;padding:24px 0}article{gap:32px}.card img{height:auto}th,td{font-size:13px;padding:7px 4px}table small{font-size:11px}}
+@media print{body{background:white}nav{display:none}article{grid-template-columns:repeat(3,minmax(0,1fr))}section{break-inside:avoid}}
+button{padding:8px 16px;border:1px solid #204e42;background:white;color:#204e42;cursor:pointer;font:inherit;border-radius:4px;margin-right:16px}
+button[aria-pressed=true]{background:#204e42;color:white}
+.card nav{column-gap:14px;row-gap:8px}
+</style>
+<main><header><small>空间设计　/　方案比选</small><small>共试排 $attempted 次　·　保留 $count 套</small></header>
+<h1>$title</h1><p>$intro</p><p>$lead</p>$controls<article>$cards</article>
+$table
+<details><summary>查看试排记录与未通过的原因</summary><ol>$reasons</ol></details>
+<footer>尺寸和面积取自同一份底图及各方案的几何数据。间距为投影间的最短直线距离。剩余面积仍包含通行、开门和操作空间。点平面图检查每套布置的使用条件及待复量项。</footer>
+</main>
+<script>
+const btn=document.getElementById("views")
+if(btn) btn.addEventListener("click",()=>{
+ const showModel=btn.getAttribute("aria-pressed")!=="true"
+ document.querySelectorAll("img[data-model]").forEach(img=>{
+  img.src=showModel?img.dataset.model:img.dataset.plan
+  img.closest("a").href=showModel?img.dataset.model:img.dataset.model.replace("overview.png","review.html")
+  img.closest("a").setAttribute("aria-label",(showModel?"放大模型 · ":"核对平面 · ")+img.alt)
+ })
+ btn.setAttribute("aria-pressed",String(showModel))
+ btn.textContent=showModel?"返回平面比选":"切换到模型预览"
+})
+</script></html>

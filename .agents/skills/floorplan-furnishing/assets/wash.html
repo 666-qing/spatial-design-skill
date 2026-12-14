@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>建筑摄影 · AI 洗图</title>
+<style>
+:root{--ink:#142f2e;--dim:#506663;--accent:#b34c2a;--rule:#cad6d2;--paper:#f7f9f8;--mist:#e9efec;--action:#195f52;--serif:Georgia,"Songti SC","STSong",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden],#print{display:none!important}
+button,a,input,summary{touch-action:manipulation}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
+button{background:none;border:0;padding:0}
+button:disabled{opacity:.6;cursor:default}
+button:hover,a:hover,summary:hover{color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #bf6f32;outline-offset:3px}
+input{accent-color:var(--action)}
+h1,h2,h3,p,figure{margin:0}
+h1{font:600 clamp(26px,2.6vw,44px)/1.32 var(--serif);letter-spacing:.02em}
+h2{font-size:17px;font-weight:630}h3{font-weight:600;font-size:15px}
+small,.small{font-size:13px;color:var(--dim)}
+main{margin:auto;width:min(94%,1580px);padding-bottom:40px}
+header,.row,.tools,.tabs,.tag,.pick,.view-label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.view-label{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding:15px 0;font-size:14px}
+.tag{font-weight:630;letter-spacing:.12em}
+.mark{position:relative;display:block;width:29px;height:22px;background:linear-gradient(var(--ink),var(--ink)) left top /10px 2px,linear-gradient(var(--ink),var(--ink)) left top /2px 10px,linear-gradient(var(--ink),var(--ink)) right bottom /10px 2px,linear-gradient(var(--ink),var(--ink)) right bottom /2px 10px;background-repeat:no-repeat}
+.mark:after{content:"";position:absolute;border-radius:50%;inset:6px auto auto 10px;width:10px;height:10px;background:var(--accent)}
+.tools{gap:18px}.tools a,.textlink{font-size:14px}
+.mast{margin:24px 0 20px;align-items:baseline}
+#views{display:flex;gap:10px;overflow:auto;padding:4px 3px 12px;margin:0 -3px 14px;scrollbar-width:thin}
+.pick{flex:none;flex-wrap:nowrap;padding:5px 13px 5px 5px;gap:10px;border:1px solid var(--rule);border-radius:5px;max-width:min(292px,85vw);font-size:14px;text-align:left;line-height:1.35}
+.pick img{background:var(--mist);width:62px;height:41px;object-fit:contain;border-radius:2px}
+.pick[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.stage{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(380px,1fr);gap:clamp(24px,3vw,58px);align-items:start}
+.stage>*{min-width:0}
+.view-label{margin-bottom:12px;gap:6px}
+figcaption{margin-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+figcaption a{font-size:14px}
+.frame{position:relative;background:#dce3df;overflow:hidden;isolation:isolate;border-radius:3px;line-height:1}
+.frame img,.pair img,.large img{display:block;width:100%;height:auto;object-fit:contain}
+.frame img{max-height:69vh}
+.frame.portrait img{max-height:64vh}
+.frame .over{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--cut))}
+.frame input{inset:0;position:absolute;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.frame:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.rail{position:absolute;left:var(--cut);top:0;bottom:0;border-left:2px solid white;box-shadow:0 0 2px #264c46;pointer-events:none}
+.rail:before{position:absolute;top:50%;transform:translate(-50%,-50%);content:"↔";font:18px/34px system-ui;text-align:center;color:var(--ink);width:34px;background:white;border-radius:50%;box-shadow:0 1px 5px #142f2e66}
+.flag{position:absolute;top:12px;left:12px;font:600 12px/1.4 system-ui;letter-spacing:.05em;padding:6px 10px;border-radius:3px;background:#142f2edf;color:white;pointer-events:none}
+.flag.right{right:12px;left:auto;background:#803d26ed}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair .frame{align-self:start}
+.verdict{padding:11px 15px;margin-top:12px;background:var(--mist);border-left:3px solid var(--dim);font-size:14px;white-space:pre-line}
+.verdict[data-status="通过"]{border-left-color:var(--action)}
+.verdict[data-status="退回"]{border-left-color:var(--accent);background:#f7eae4}
+.verdict b{margin-right:10px}
+.notice{color:var(--accent);margin:8px 0;font-size:14px}
+.tabs{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;font-size:14px}
+.tabs button{padding:7px 12px;line-height:1.5;border:1px solid var(--rule);border-radius:3px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#mode{font-size:13px}#mode button{padding:4px 10px}
+#info{margin:12px 0;line-height:1.6}
+#check-area{margin-top:24px}
+table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed;text-align:left}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--dim);font-size:13px;text-align:left}
+th:first-child,td:first-child{width:21%;padding-left:0}
+th:last-child,td:last-child{width:44%;padding-right:0}
+td:first-child{font-weight:570}
+#workflow{padding:19px 0 0;border-top:2px solid var(--ink)}
+#variants{margin-top:14px}
+#reason{color:var(--dim);line-height:1.6;margin:14px 0}
+#text{display:block;resize:vertical;border:1px solid var(--rule);border-radius:4px;background:#fff;color:#243a37;padding:15px;width:100%;min-height:155px;height:clamp(200px,28vh,360px);font:15px/1.6 system-ui,sans-serif;scrollbar-width:thin}
+#text::selection{background:#d2e9df}
+.actions{margin:12px 0 4px;gap:16px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--action);color:white;border-radius:4px;padding:10px 19px;font-weight:600}
+.primary:hover{color:white;background:var(--ink)}
+#status{color:var(--action);font-size:14px}
+details{border-top:1px solid var(--rule);padding-top:11px;margin-top:16px}
+summary{cursor:pointer;font-weight:620;font-size:15px}
+details small{display:block;padding:5px 0 8px}
+label.add{display:flex;align-items:baseline;gap:9px;font-size:14px;color:#314a46;line-height:1.45;padding:7px 0;cursor:pointer}
+.add input{width:16px;height:16px;flex:none;position:relative;top:3px;margin:0}
+.add:has(:checked){color:var(--action);font-weight:570}
+#settings{white-space:pre-wrap}
+.settings{margin-top:22px;padding:14px 17px;background:var(--mist);border-radius:3px;font-size:14px}
+.settings p{margin-top:4px}
+footer{border-top:1px solid var(--rule);margin-top:28px;padding-top:12px;color:var(--dim);font-size:13px}
+@media(max-width:920px){.stage{grid-template-columns:minmax(0,1fr);gap:22px}main{width:min(92%,760px)}#views{margin-bottom:8px}.mast{margin-top:16px}.frame img{max-height:70vh}.stage>figure{grid-row:1}.stage>#workflow{grid-row:2}#check-area{grid-row:3;margin-top:0}#text{height:240px}}
+@media(min-width:921px){#workflow{grid-row:1/span 2;grid-column:2}#check-area{margin-top:0}.stage{row-gap:22px;grid-template-rows:auto 1fr}}
+@media(max-width:540px){header{font-size:13px;gap:10px}.tools{gap:12px}.tools a{font-size:13px}.pick img{width:47px;height:34px}.view-label{align-items:flex-start}.view-label h2{width:100%}.tabs button{font-size:13px;padding:6px 9px}.pair{grid-template-columns:1fr}.mast{gap:5px;margin-bottom:13px}table{font-size:13px}td,th{padding:8px 5px}.actions{gap:12px}.flag{top:8px;left:8px;padding:5px 8px}.flag.right{right:8px}}
+@page{margin:16mm}
+@media print{main{display:none!important}#print{display:block!important}body{background:white;color:#111;font-size:10pt;line-height:1.5}
+#print h1{font-size:20pt}#print h2{margin:12pt 0 5pt}#print h3{margin:10pt 0 3pt}#print h1,#print h2,#print h3{break-after:avoid}
+#print p{white-space:pre-wrap}#print .shot+ .shot{break-before:page}#print img{max-height:78mm;max-width:100%;object-fit:contain;display:block}
+#print table{font-size:10pt}#print td,#print th{padding:4pt}#print .print-frame,#print tr{break-inside:avoid}}
+</style></head>
+<body>
+<main>
+<header><div class="tag"><span class="mark" aria-hidden="true"></span>建筑摄影 · AI 洗图</div><div class="tools"><a href="./prompts.md" download>下载全部提示词</a><button id="print-btn">打印</button></div></header>
+<div class="row mast"><h1 id="title"></h1><small id="counter"></small></div>
+<nav id="views" aria-label="切换机位"></nav>
+<div class="stage">
+<figure>
+<div class="view-label"><h2 id="view-title"></h2><div id="mode" class="tabs" aria-label="图片对照"></div></div>
+<div id="preview"></div>
+<figcaption><small id="spec"></small><div class="tools" id="links"></div></figcaption>
+<div id="verdict" class="verdict" hidden></div>
+<div class="settings"><h3>出图设置</h3><p id="settings"></p></div>
+</figure>
+<section id="check-area"><div class="row"><h2>原图结构排查</h2><small>按机位核对</small></div><div id="checks"></div></section>
+<section id="workflow">
+<div class="row"><h2>英文提示词</h2><small id="variant-count"></small></div>
+<div id="variants" class="tabs" aria-label="切换提示词"></div>
+<p id="reason"></p>
+<textarea id="text" readonly lang="en" spellcheck="false" aria-label="当前完整英文提示词"></textarea>
+<div class="row actions"><button id="copy" class="primary"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="11" height="12" rx="1"/><path d="M13 4V2H2v12h2"/></svg><span id="copy-title">复制提示词</span></button><a id="file" class="textlink" download>下载基础文本</a></div>
+<div id="status" role="status" aria-live="polite"></div>
+<details id="extra" open><summary>局部微调</summary><small>勾选后，英文短句会追加到本套提示词。下载的基础文本不包含微调。</small><div id="additions"></div></details>
+</section>
+</div>
+<footer>请使用当前机位的原始渲染图。AI 洗图用于表现，尺寸与构造以核对过的 CAD 和原生模型为准。</footer>
+</main>
+<div id="print"></div>
+<script type="application/json" id="wash-data">__WASH_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('wash-data').textContent)
+const by=id=>document.getElementById(id)
+const el=(tag,text,cls)=>{
+ const n=document.createElement(tag)
+ if(text!=null)n.textContent=String(text)
+ if(cls)n.className=cls
+ return n
+}
+function local(file){
+ if(typeof file!=="string"||/[\\:\u0000-\u001f]/.test(file))throw Error("Invalid local file")
+ const names=file.split("/")
+ if(names.some(s=>!s||s==="."||s===".."))throw Error("Invalid file path")
+ return "./"+names.map(encodeURIComponent).join("/")
+}
+function img(file,name){
+ const n=el("img")
+ n.src=local(file)
+ n.alt=name
+ n.addEventListener("error",()=>{
+  if(n.isConnected)n.replaceWith(el("p","缺少"+name+"，请核对解压目录。","notice"))
+ })
+ return n
+}
+function link(path,label){
+ const a=el("a",label)
+ a.href=local(path)
+ a.target="_blank"
+ a.rel="noopener noreferrer"
+ return a
+}
+function group(root,list,active,onPick,format){
+ if(root.children.length!==list.length)root.replaceChildren()
+ list.forEach((entry,i)=>{
+  let btn=root.children[i]
+  if(!btn){btn=el("button");root.append(btn)}
+  btn.setAttribute("aria-pressed",String(i===active))
+  btn.onclick=()=>onPick(i)
+  format(btn,entry)
+ })
+}
+function checks(v){
+ const table=el("table"),head=table.createTHead().insertRow(),body=table.createTBody()
+ ;["位置","问题","处理"].forEach(t=>head.append(el('th',t)))
+ v.checks.forEach(row=>{
+  const tr=body.insertRow()
+  for(const val of [row.location,row.issue,row.action])tr.append(el("td",val))
+ })
+ return table
+}
+const states=data.views.map(v=>({index:0,opts:v.variants.map(()=>new Set())}))
+let viewIndex=0,mode=0,copyRev=0
+const view=()=>data.views[viewIndex]
+const state=()=>states[viewIndex]
+const variant=()=>view().variants[state().index]
+const chosen=()=>state().opts[state().index]
+const dims=r=>r.width+" × "+r.height
+function preview(){
+ const v=view(),r=variant().result,box=by("preview"),nav=by("mode"),line=by("verdict")
+ box.replaceChildren()
+ const same=r&&v.width*r.height===v.height*r.width
+ const modes=r?["原图",same?"滑动对照":"并列对照","AI 洗图"]:[]
+ group(nav,modes,mode,i=>{mode=i;preview()},(b,t)=>b.textContent=t)
+ function single(src,label){
+  const frame=el("div",null,"frame")
+  frame.append(img(src,label),el("span",label,"flag"))
+  return frame
+ }
+ if(!r||mode!==1)box.append(mode===2&&r?single(r.image,"AI 洗图"):single(v.image,"原始渲染"))
+ else if(!same){
+  const wrap=el("div",null,"pair")
+  wrap.append(single(v.image,"原始渲染"),single(r.image,"AI 洗图"))
+  box.append(wrap)
+ }else{
+  const frame=single(v.image,"原始渲染"),over=img(r.image,"AI 洗图")
+  over.className="over"
+  const range=el("input")
+  range.type="range"
+  range.min="0";range.max="100";range.value="50"
+  range.setAttribute("aria-label","滑动对照，左侧原始渲染，右侧 AI 洗图")
+  range.oninput=()=>frame.style.setProperty("--cut",range.value+"%")
+  range.oninput()
+  frame.append(over,el("span","AI 洗图","flag right"),el("span",null,"rail"),range)
+  box.append(frame)
+ }
+ if(r&&!same){
+  const rounded=Math.abs(v.width*r.height-v.height*r.width)<=Math.max(v.width,v.height)
+  if(rounded)box.append(el("small","两图的画幅差在 1 像素取整范围内，已保留完整构图并排显示。"))
+  else box.append(el("p","画幅比例不同，已保留两张完整图像。请复核裁切与透视。","notice"))
+ }
+ by("spec").textContent="原图 "+dims(v)+" px　"+v.ratio+(r?"　AI "+dims(r)+" px":"")
+ by("links").replaceChildren(link(v.image,"打开原图"))
+ if(r)by("links").append(link(r.image,"打开 AI 图"))
+ line.hidden=false
+ line.dataset.status=r?r.verdict:""
+ if(r){
+   line.replaceChildren(el("b","AI 图 · "+(r.verdict||"待复核")),document.createTextNode(r.note||"请检查机位、轮廓、开口和构件数量。"))
+ }else{
+   line.replaceChildren(el("b","本套仅含提示词"),document.createTextNode("选择一套英文提示词，连同原图交给支持图片编辑的生成工具。"))
+ }
+}
+function compose(){
+ const list=view().toggles.filter((_,i)=>chosen().has(i))
+ by("text").value=[variant().prompt,...list].join("\n\n")
+ by("copy-title").textContent=list.length?"复制含微调的提示词":"复制提示词"
+ by("status").textContent=""
+ copyRev++
+}
+function showVariant(index){
+ state().index=index
+ const v=view(),item=variant()
+ mode=item.result?1:0
+ group(by("variants"),v.variants,index,showVariant,(btn,m)=>btn.textContent=m.label)
+ by("variant-count").textContent="第 "+(index+1)+" 套 / "+v.variants.length
+ by("reason").textContent=item.reason||""
+ by("file").href=local(item.file)
+ by("extra").hidden=!v.toggles.length
+ const addons=by("additions")
+ addons.replaceChildren()
+ v.toggles.forEach((text,i)=>{
+  const label=el("label",null,"add"), cb=el("input")
+  cb.type="checkbox";cb.checked=chosen().has(i)
+  cb.onchange=()=>{
+   if(cb.checked && v.view_type==="topdown"){
+    const next=[by("text").value,text].join("\n\n")
+    if((next.match(/[.?!]+(?=\s|$)/g)||[]).length>10){
+     cb.checked=false
+     by("status").textContent="正射顶视图最多 10 句。请取消其他微调或合并句子。"
+     return
+    }
+   }
+   if(cb.checked)chosen().add(i);else chosen().delete(i)
+   compose();by("text").scrollTop=by("text").scrollHeight
+  }
+  label.append(cb,el("span",text));label.lang="en"
+  addons.append(label)
+ })
+ compose()
+ by("text").scrollTop=0
+ preview()
+}
+function selectView(i){
+ viewIndex=i
+ const v=view()
+ by("views").hidden=data.views.length<2
+ by("counter").textContent="机位 "+(i+1)+" / "+data.views.length
+ group(by("views"),data.views,i,selectView,(btn,shot)=>{
+   if(!btn.firstChild){
+    btn.className="pick"
+    btn.append(img(shot.image,""),el("span",shot.label))
+   }
+ })
+ by("view-title").textContent=[v.label,v.type,v.style].filter(Boolean).join("　·　")
+ by("settings").textContent=v.settings
+ by("checks").replaceChildren(checks(v))
+ by("variants").replaceChildren()
+ showVariant(state().index)
+}
+by("copy").onclick=async()=>{
+ const text=by("text"),msg=by("status"),rev=++copyRev
+ let ok=false
+ try{await navigator.clipboard.writeText(text.value);ok=true}catch(_){}
+ if(rev!==copyRev)return
+ if(!ok){
+  text.focus({preventScroll:true});text.select()
+  try{ok=document.execCommand("copy")}catch(_){}
+ }
+ msg.textContent=ok?"已复制 · "+variant().label+"　"+(chosen().size?"含 "+chosen().size+" 项微调":"基础文本"):"提示词已选中，请使用系统复制功能。"
+}
+function printable(){
+ const output=by("print")
+ output.replaceChildren()
+ for(const v of data.views){
+  const page=el("section",null,"shot")
+  page.append(el("h1",data.title),el("h2",v.label+" · "+v.type),el("p",[v.style,dims(v)+" px",v.ratio].filter(Boolean).join("　")))
+  page.append(img(v.image,"原始渲染"),el("p","原始渲染　"+v.settings),checks(v))
+  v.variants.forEach(m=>{
+   page.append(el("h3",m.label),el("p",m.reason),el("p",m.prompt))
+   if(m.result){
+    const r=m.result,fig=el("figure",null,"print-frame")
+    fig.append(img(r.image,"AI 洗图"),el("p","AI 图 · "+(r.verdict||"待复核")+"　"+(r.note||"")))
+    page.append(fig)
+   }else page.append(el("small","本套仅含提示词"))
+  })
+  if(v.toggles.length)page.append(el("h3","可选微调"),el("p",v.toggles.map(t=>"• "+t).join("\n")))
+  output.append(page)
+ }
+}
+document.title=data.title+" · AI 洗图"
+by("title").textContent=data.title
+by("print-btn").onclick=()=>window.print()
+selectView(0)
+printable()
+</script></body></html>

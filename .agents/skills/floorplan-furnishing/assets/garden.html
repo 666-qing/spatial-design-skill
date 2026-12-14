@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · 庭院推敲</title><style>
+:root{--ink:#183d37;--rust:#96532c;--line:#c9cdc0;--leaf:#446657}
+*{box-sizing:border-box}body{background:#f8f7f0;color:var(--ink);margin:0;font:16px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+[hidden]{display:none!important}main{width:min(1370px,91%);margin:auto}header,nav,.row,.bar{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header{justify-content:space-between;padding:24px 0 15px;border-bottom:1px solid var(--line)}
+header b{letter-spacing:.16em}nav{font-size:14px}a{color:var(--ink);text-underline-offset:5px;text-decoration-thickness:1px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:"Songti SC",SimSun,serif;font-weight:600;line-height:1.32}
+h1{font-size:clamp(28px,4vw,55px);margin:34px 0 10px}h2{font-size:clamp(23px,2.4vw,32px);margin-bottom:20px}
+h3{font-size:20px;margin-bottom:.35em}p{color:#405b50}section{padding:32px 0;border-bottom:1px solid var(--line)}
+.lead{max-width:920px;font-size:17px}.split{display:grid;grid-template-columns:1.33fr 1fr;gap:4vw}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:22px 0}
+.metrics>div{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.metrics b{font:normal 31px/1.1 Georgia,serif;display:block;margin-bottom:.18em}
+small,figcaption,.metrics span{font-size:14px;color:var(--leaf)}i{color:var(--rust);font:19px Georgia,serif;min-width:30px}
+.point{display:flex;gap:10px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.point p{font-size:15px}.panel{min-width:0}.map{border:1px solid var(--line);background:#faf8f1;overflow:hidden}.map svg{display:block;width:100%;max-height:88vh}
+.bar{margin:0 0 13px;gap:12px;font-size:14px}button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid #aebbad;padding:7px 14px;cursor:pointer;border-radius:30px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:hover,a:hover{color:var(--rust)}
+input{accent-color:var(--ink)}.gallery figure img{display:block;width:100%;max-height:81vh;object-fit:contain;background:#edece3}
+figcaption{padding-top:8px}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer}
+.seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 34px}
+.spec{border-top:1px solid var(--line);padding:13px 0;break-inside:avoid}.spec p{font-size:15px;margin-top:7px}.spec span{color:var(--rust);float:right;font-size:14px;margin-left:10px}
+.files{display:flex;gap:9px 19px;flex-wrap:wrap;margin:16px 0}.materials{font-size:14px;line-height:2}
+.materials b{margin-right:18px;display:inline-block}.care li{margin-bottom:.6em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.duo img{width:100%;display:block}
+.chip{font-size:12px;letter-spacing:.15em;color:var(--rust);margin-bottom:6px}ul{padding-left:1.25em}
+@media(max-width:790px){.split,.seasons{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:15px}.bar{gap:7px}nav{gap:12px}section{padding:23px 0}button{padding:6px 11px}.duo{grid-template-columns:1fr}.map svg{max-height:none}}
+@media print{nav,.bar,button{display:none}.gallery figure[hidden]{display:block!important}main{width:100%}figure,.point{break-inside:avoid}h2{break-after:avoid}body{background:white}}
+</style></head><body><main>
+<header><b>庭院设计 / 方案复核</b><nav><a href="#plan">总平面</a>$nav<a href="#plants">植物配置</a><a href="#process">推敲记录</a><a href="#files">文件</a></nav></header>
+<h1>$title</h1><p class="lead">$strategy</p>
+<div class="metrics">$metrics</div>
+<section id="plan" class="split" style="padding-top:0">
+<div class="panel">
+<div class="bar">$switch<label><input type="checkbox" checked data-id="routes">游线</label><label><input type="checkbox" data-id="corridors">实宽带</label><label><input type="checkbox" checked data-id="anchors">编号</label></div>
+<div class="map">$maps</div>
+<p class="materials">$materials</p><small>面积按图上水平投影。通行带按方案给定的宽度试走，不代表实测最大宽度。彩平中的植物是图示范围。</small>
+</div><div><div class="chip">空间次序</div><h2>从门口走到停留处</h2>$anchors</div></section>
+$gallery
+<section id="plants"><div class="chip">群落与季相</div><h2>植物怎样配合</h2><div class="seasons">$plants</div>
+<small>数量按模型落点或地被片区统计，实际苗木数量取决于供苗规格和株距。实地保留物另核。</small></section>
+<section id="process"><div class="chip">调整与复看</div><h2>每次为什么改</h2>$delta $process $pairs
+<details><summary>检查结果与未解决事项</summary><ul>$review</ul></details></section>
+<section id="files"><h2>落地前要确认的事</h2><ul class="care">$care</ul><div class="files">$links</div>
+<small>庭院方案研究　/　数据与原生文件一同保存。请解压整个目录后打开本页。</small></section>
+</main>
+<script>
+function bind(key){
+ const bs=[...document.querySelectorAll('[data-tab="'+key+'"]')]
+ bs.forEach(b=>b.onclick=()=>{
+  bs.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+  document.querySelectorAll('[data-set="'+key+'"]').forEach(n=>n.hidden=n.dataset.value!==b.dataset.value)
+ })
+}
+bind("plan");bind("view")
+document.querySelectorAll('input[data-id]').forEach(c=>c.onchange=()=>{
+ document.querySelectorAll('.map [id$$="'+c.dataset.id+'"]').forEach(n=>n.style.display=c.checked?"inline":"none")
+})
+</script></body></html>
