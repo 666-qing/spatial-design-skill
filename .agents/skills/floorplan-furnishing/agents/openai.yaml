@@ -1,0 +1,4 @@
+interface:
+  display_name: "空间设计一体化skill——从CAD—建模—出图全流程"
+  short_description: "从文字或底图到 CAD、三维模型与效果图，也可直接上传渲染图做 AI 洗图"
+  default_prompt: "用 $floorplan-furnishing 结合我的描述或底图设计空间，保留已有条件，给我看平面预览和关键净距，按需交付 CAD、模型和效果图。已有渲染图时直接做洗图和前后对照。"
