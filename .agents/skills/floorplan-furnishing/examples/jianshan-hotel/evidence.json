@@ -1,0 +1,327 @@
+{
+  "case": "见山酒店 N39 · 主院、书院茶庭与餐厅南窗",
+  "drawing": {
+    "file": "plans/n39.dxf",
+    "unit": "mm",
+    "model_entities": 15014,
+    "paper_layouts": [
+      "01 首层建筑框架",
+      "02 首层综合布置",
+      "03 二层建筑框架",
+      "04 二层综合布置"
+    ],
+    "audit_errors": 0,
+    "audit_fixes": 0
+  },
+  "model": {
+    "title": "见山酒店 · 餐厅南窗与折墙花庭",
+    "edition": "N39 原生几何局部节选，SketchUp 2022",
+    "scope": "两张双人窗案、一张双人石桌、六把扶手椅、通景窗、雨丝玻璃屏、浅池与折墙花庭。按剖开局部展示，保留原项目坐标。",
+    "adaptations": [
+      "墙体、窗洞与地面按展示边界截取，开放顶面，省略其余建筑、庭园与远山。",
+      "精选植物与石组，减少花叶及石材的网格面数。部分纹理按原材质底色展示。",
+      "保留三个整店模型机位，增加第四个局部鸟瞰。"
+    ],
+    "sha256": "a126f827a1d011cec25915de2d51ccad3af3dae4af749a5dcbcba0b2177053dd",
+    "groups": {
+      "01 地坪、墙身与铺装": 36,
+      "02 临窗餐桌与扶手椅": 34,
+      "03 杯盏与餐具": 10,
+      "04 吊灯与灯罩": 9,
+      "05 雨丝玻璃屏": 12,
+      "06 窗内石槽与陈设": 8,
+      "07 通景窗与木框": 20,
+      "08 折墙与漏格": 23,
+      "09 浅池与卧石": 22,
+      "10 折墙青槭": 4,
+      "11 青石与地被基层": 9,
+      "12 林下复层种植": 55
+    },
+    "native_check": {
+      "date": "2026-12-14",
+      "source": "见山酒店 N39 · 餐厅南窗与折墙花庭局部",
+      "bytes": 8583432,
+      "reopened": true,
+      "passed": true,
+      "definitions": 149,
+      "instances": 242,
+      "unique_triangles": 80701,
+      "missing_faces": [],
+      "reopened_face_deltas": [],
+      "reopened_face_delta_total": 0,
+      "transform_max_delta": 0,
+      "bounds_max_delta_m": 0,
+      "reload_bounds_delta_m": 0,
+      "bounds_m": [
+        [
+          83.9325,
+          1.5499999999999998,
+          -0.18500000000000053
+        ],
+        [
+          93.6011607030273,
+          8.935,
+          3.2
+        ]
+      ],
+      "scenes": 4,
+      "materials": 51,
+      "embedded_textures": [
+        {
+          "name": "N28 手触木 · 温润胡桃",
+          "width": 2048,
+          "height": 2048,
+          "alpha": false
+        },
+        {
+          "name": "N31 草叶 · 纵脉与浅色叶缘",
+          "width": 128,
+          "height": 256,
+          "alpha": false
+        },
+        {
+          "name": "N31 麦冬 · 烟紫花被",
+          "width": 128,
+          "height": 256,
+          "alpha": false
+        },
+        {
+          "name": "N31 溪荪 · 紫堇花被与淡黄斑",
+          "width": 128,
+          "height": 256,
+          "alpha": false
+        },
+        {
+          "name": "N31 栀子 · 羽脉深绿对生叶",
+          "width": 128,
+          "height": 256,
+          "alpha": false
+        },
+        {
+          "name": "N31 玉簪 · 玉白花冠",
+          "width": 128,
+          "height": 256,
+          "alpha": false
+        }
+      ],
+      "partial_test": false
+    },
+    "camera_check": {
+      "opening": "餐厅 · 水庭与两组并坐窗席",
+      "opening_camera": {
+        "eye_m": [
+          88.17,
+          9.28,
+          1.52
+        ],
+        "fov": 70.0
+      },
+      "count": 4,
+      "scenes": {
+        "餐厅 · 水庭与两组并坐窗席": {
+          "eye_m": [
+            88.17,
+            9.28,
+            1.52
+          ],
+          "fov": 70.0
+        },
+        "餐厅 · 窗案坐看青槭与花庭": {
+          "eye_m": [
+            85.31,
+            6.43,
+            1.17
+          ],
+          "fov": 68.0
+        },
+        "餐厅 · 从双人石桌望平岸": {
+          "eye_m": [
+            90.65,
+            8.0675,
+            1.17
+          ],
+          "fov": 57.0
+        },
+        "南窗局部 · 剖开鸟瞰": {
+          "eye_m": [
+            84.5,
+            14.25,
+            9.65
+          ],
+          "fov": 49.0
+        }
+      }
+    },
+    "credits": [
+      {
+        "work": "Rock Moss Set 01",
+        "source": "https://polyhaven.com/a/rock_moss_set_01",
+        "license": "CC0-1.0"
+      },
+      {
+        "work": "Walnut Veneer",
+        "creator": "Jenelle van Heerden",
+        "source": "https://polyhaven.com/a/walnut_veneer",
+        "license": "CC0-1.0"
+      }
+    ]
+  },
+  "full_model_studies": {
+    "note": "以下为整店模型原设计调整和检查记录，局部 SKP 只保留餐厅南窗。",
+    "water": {
+      "previous_water_area_m2": 245.375,
+      "main_water_area_m2": 265.59014,
+      "lowered_or_repositioned_stones": 7,
+      "replanted_wet_clumps": 10,
+      "retained_pine": "N38/主院林缘/南廊斜干罗汉松"
+    },
+    "dining": {
+      "label": "餐厅窗席至南廊",
+      "length_m": 23.953,
+      "tested_width_m": 1.04,
+      "sampled_positions": 41839,
+      "conflicts": [],
+      "waypoints_m": [
+        [
+          89.915,
+          8.615
+        ],
+        [
+          89.74,
+          8.79
+        ],
+        [
+          89.53,
+          9.455
+        ],
+        [
+          89.53,
+          10.75
+        ],
+        [
+          88.445,
+          11.835
+        ],
+        [
+          87.64,
+          12.08
+        ],
+        [
+          87.01,
+          12.71
+        ],
+        [
+          86.975,
+          15.755
+        ],
+        [
+          86.59,
+          16.175
+        ],
+        [
+          86.59,
+          18.415
+        ],
+        [
+          83.8,
+          18.5
+        ],
+        [
+          79.55,
+          18.5
+        ],
+        [
+          74.0,
+          18.5
+        ]
+      ]
+    },
+    "two_levels": {
+      "eye_difference_m": 4.01,
+      "views": [
+        {
+          "scene": "东南檐下 · 从短坐槛斜望主院",
+          "eye_m": [
+            75.03,
+            20.82,
+            1.18
+          ],
+          "above_floor_m": 1.178,
+          "pavilion_component": "N30/水亭/承梁木柱2",
+          "sight_distance_m": 16.6598
+        },
+        {
+          "scene": "二层曲廊 · 临栏俯看树洲与水",
+          "eye_m": [
+            61.9,
+            47.8,
+            5.19
+          ],
+          "above_floor_m": 1.59,
+          "pavilion_component": "N30/水亭/承梁木柱2",
+          "sight_distance_m": 16.3472
+        }
+      ]
+    }
+  },
+  "author_views": [
+    {
+      "path": "views/court.jpg",
+      "source_name": "Generated Image December 10, 2026 - 3_12PM.jpg",
+      "size_px": [
+        4608,
+        3552
+      ]
+    },
+    {
+      "path": "views/dining.jpg",
+      "source_name": "Generated Image December 10, 2026 - 5_58PM.jpg",
+      "size_px": [
+        4608,
+        3552
+      ]
+    },
+    {
+      "path": "views/window.jpg",
+      "source_name": "Generated Image December 10, 2026 - 6_06PM.jpg",
+      "size_px": [
+        4608,
+        3552
+      ]
+    },
+    {
+      "path": "views/tea.jpg",
+      "source_name": "Generated Image December 10, 2026 - 4_01PM (1).jpg",
+      "size_px": [
+        4608,
+        3552
+      ]
+    },
+    {
+      "path": "views/bird.jpg",
+      "source_name": "Generated Image December 11, 2026 - 9_04PM.jpg",
+      "size_px": [
+        2304,
+        1776
+      ]
+    }
+  ],
+  "files_sha256": {
+    "plans/gf-shell.png": "790053957317cc7bcaf46314f7b8f867f4a6a16942b693e02423280a7dfcbfcf",
+    "plans/gf.png": "b20bef84c34699e824b016a25c76e5bd003bbe7b3b8ae6e999deae9924aee75a",
+    "plans/upper-shell.png": "efd6dd412d5651eff0fdcb5c21a3e0d16aeddf4b58e224ffd83f944e57b51d1e",
+    "plans/upper.png": "913db0b65083536379aaed513d81c3bc90ba97022d2d725fa80872fa6c295b15",
+    "plans/n39.dxf": "2ffaaa346aede6d788e1f4b40a17ca4093c5f9e1a12e84578e804ad660d65c40",
+    "views/court.jpg": "b48d2be15cc60b47b78463752bbeabac1751fb6342bc7a4bc629161f80b94fb5",
+    "study/court.jpg": "829b3fe0fee0686b4ded1fad62e40f02baffbd480b7be86cea2cef94289bd9ea",
+    "views/dining.jpg": "92592adb2328f71ca5c6c2789b04c7f780341bad9f1f4e691c9d56006420d58c",
+    "study/dining.jpg": "e8b24798adfa30b118ec2bc76b90b73bdb36f1c184d36a73abf6760c5243ccfb",
+    "views/window.jpg": "97ecc1f40c09cf1a08fa8533fbb8f53f88c07b6536a4092a61ba64bd88bed3d6",
+    "study/levels.jpg": "61550f36f7584cb80ef3c8f4d170f886c26ff2cf34d6c80a240acb6084894fc8",
+    "study/cutaway.png": "8502b1cfdb55eacd15cfc30e2f8e34af7c4776737fa6d471eb2fb5ee0675fbfc",
+    "study/window.png": "67bbf2201c3e426c5b823409c45a0dce6d8680c18d561a869000eae4c25adff9",
+    "model/window.skp": "a126f827a1d011cec25915de2d51ccad3af3dae4af749a5dcbcba0b2177053dd",
+    "views/tea.jpg": "ab6422fe59098c4222fe1a3e27fb1bb8d9503d384114083653dac000bf8e8ab9",
+    "views/bird.jpg": "7c8418b85f2922c85ae764d35566c010674324e4110376c23b1149d809981578"
+  }
+}

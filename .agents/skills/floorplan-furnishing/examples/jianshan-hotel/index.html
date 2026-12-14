@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>见山酒店 · 从主院到窗前</title>
+<style>
+:root{--pine:#102f32;--jade:#a0ccbc;--ink:#122e30;--paper:#f6f8f5;--gold:#f3c989;--fog:#577371;--song:"Songti SC","Noto Serif CJK SC","SimSun",serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body,figure,h1,h2,h3,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0;line-height:1.6}
+button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #d79e44;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.dark{background:var(--pine);color:var(--paper)}
+.wrap{width:min(91%,1490px);margin:auto}
+nav,.logo,.links,.tools,.toggle,footer{display:flex;align-items:center;gap:1.55rem}
+nav{min-height:77px;justify-content:space-between}
+.logo{font-size:16px;letter-spacing:.12em;gap:13px}.logo svg{width:45px;height:37px;color:var(--gold)}
+.links{font-size:14px;gap:clamp(18px,3vw,50px)}
+a:hover,.tools button:hover{color:var(--fog)}.dark a:hover,.dark button:hover{color:var(--gold)}
+.mono,.tag{font:13px/1.5 var(--mono);letter-spacing:.09em}
+.intro{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);padding-bottom:clamp(24px,3vw,53px);gap:clamp(30px,4.7vw,95px);align-items:center}
+.hero{position:relative}.photo{display:block;width:100%}.photo img{width:100%;aspect-ratio:48/37;object-fit:contain;background:#173638}
+.hero figcaption{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--jade);margin-top:12px;gap:10px}
+#original{color:var(--paper)}#original:hover{color:var(--gold)}
+.title{display:flex;align-items:center;gap:14px;color:var(--jade);font-size:13px;letter-spacing:.15em}.title:before{content:"";display:block;width:40px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--song);font-weight:600;line-height:1.3;letter-spacing:.055em;text-wrap:balance}
+h1{font-size:clamp(45px,4.3vw,80px);margin-top:12px}
+h2{font-size:clamp(29px,2.5vw,44px);margin:15px 0 22px}h3{font-size:24px}
+.deck{font-size:15px;color:#d3e1dd;margin:12px 0 23px;max-width:26em}
+.picks{display:grid;border-top:1px solid #ffffff35}
+.pick{display:grid;grid-template-columns:34px 1fr auto;text-align:left;align-items:center;border-bottom:1px solid #ffffff35;padding:13px 0;color:#c8dfd8;gap:9px}
+.pick .mono{color:var(--jade)}.pick strong{font:600 22px/1.45 var(--song);letter-spacing:.09em}
+.pick small{display:block;font-size:13px;margin-top:1px;color:var(--jade)}
+.pick:after{content:"↗";opacity:.6;font-size:19px;margin-right:8px}
+.pick[aria-pressed=true]:after{content:"●";font-size:12px;opacity:1}
+.pick[aria-pressed=true],.pick[aria-pressed=true] .mono{color:var(--gold)}
+.tools{margin-top:24px;gap:12px 22px;flex-wrap:wrap;font-size:14px}
+.tools a,.tools button,.file{padding-bottom:3px;border-bottom:1px solid currentColor}
+.tools .solid,.file.solid{display:inline-block;background:var(--gold);padding:10px 18px;border:0;border-radius:2px;color:var(--pine);font-weight:600}
+.tools .solid:hover,.file.solid:hover{background:var(--paper);color:var(--pine)}
+.spread{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,2.12fr);gap:clamp(30px,4.4vw,80px);align-items:center;padding:clamp(42px,6vw,96px) 0}
+.tag{color:var(--fog)}
+.sheet{position:relative;background:white}.sheet img{width:100%}.sheet svg{position:absolute;top:0;left:0;height:100%;width:100%;pointer-events:none}
+.toggle{gap:0;flex-wrap:wrap;margin:0 0 14px}
+.toggle button{font-size:14px;padding:7px 14px;border-bottom:2px solid #cad7d5;color:var(--fog)}
+.toggle button[aria-pressed=true]{border-color:var(--pine);color:var(--pine);font-weight:700}
+#bigPlan{margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.jump button{font-size:14px;padding:7px 13px;color:var(--ink);border:1px solid #bdcecb;border-radius:2px}
+.jump button[aria-pressed=true],.jump button:hover{color:white;background:var(--pine);border-color:var(--pine)}
+.num{font-family:var(--mono);font-size:14px;letter-spacing:.04em}
+.note{color:var(--fog);font-size:14px;line-height:1.8;margin:12px 0}
+#focusText{font-size:16px;min-height:3.6em;margin-top:13px}
+#planNote{margin-bottom:0}.download{display:flex;flex-wrap:wrap;gap:24px;margin-top:22px;align-items:center;font-size:15px}
+.download a{font-weight:600;border-bottom:1px solid currentColor}
+#model{border-top:1px solid #ccd8d4;grid-template-columns:1.6fr 1fr}
+#model figure{display:block}#model figure button{width:100%;cursor:zoom-in}
+#model figure img{width:100%}
+#model figcaption{grid-column:1/-1}
+a.ink{display:inline-block;padding:11px 19px;background:var(--pine);color:var(--paper);margin-top:9px;font-size:15px}
+a.ink:hover{background:var(--fog)}.fine{font-size:13px;color:var(--fog);margin-top:9px}
+#water{background:#e4ece8}.levels{display:grid;grid-template-columns:1fr 2fr;gap:4vw;align-items:center;padding:clamp(36px,5vw,70px) 0}
+#levels-img{width:100%;cursor:zoom-in}
+footer{justify-content:space-between;padding:25px 0;font-size:14px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:4px}
+dialog{padding:0;border:0;max-width:98vw;max-height:98dvh;background:var(--pine);color:var(--paper)}
+dialog::backdrop{background:#07181aed}
+dialog header{display:flex;justify-content:space-between;gap:14px;padding:9px 16px;align-items:center;font-size:14px}
+dialog img{width:auto;height:auto;max-height:calc(96dvh - 60px);max-width:96vw;margin:auto}
+dialog a{text-decoration:underline;text-underline-offset:4px}dialog button{font-size:24px;margin-left:auto}
+#pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:3px solid white;background:#ae4a23;box-shadow:0 0 0 6px #be532431,0 1px 6px #122e3044}
+[hidden]{display:none!important}
+@media(max-width:1000px){.intro{grid-template-columns:1.45fr 1fr;gap:26px}.pick{padding:9px 0}.pick strong{font-size:19px}.pick small{font-size:12px}.tools{gap:12px;font-size:13px}.tools .solid{padding:8px 11px}.deck{margin:8px 0 13px}.spread{gap:27px;grid-template-columns:1fr 1.6fr}.levels{grid-template-columns:1fr 1.55fr}}
+@media(max-width:800px){
+ .wrap{width:91%}.intro,.spread,#model,.levels{display:flex;flex-direction:column;gap:23px;align-items:stretch}
+ nav{min-height:60px}.links{gap:15px;font-size:13px}.logo{font-size:14px;gap:6px}.logo svg{width:32px}.logo span{display:none}
+ .intro aside{display:contents}.hero{order:2}.bio{order:1}.picks{order:3;display:flex;justify-content:space-between;border:0;gap:5px}.pick{display:block;text-align:center;flex:1;padding:6px 0 10px;border-bottom:2px solid #ffffff30}.pick[aria-pressed=true]{border-color:var(--gold)}.pick small,.pick:after{display:none}
+ .pick .mono{display:block}.pick strong{font-size:clamp(14px,4.2vw,21px);letter-spacing:.03em}.tools{order:4;margin:0;justify-content:space-between}
+ .intro{gap:17px;padding-bottom:26px}.title{font-size:12px}h1{font-size:39px;margin-top:6px}.deck{font-size:14px;max-width:none;margin:4px 0 0}
+ .hero figcaption{font-size:12px;margin-top:8px}#original{white-space:nowrap}.tag{font-size:12px}
+ h2{margin:10px 0 15px}.spread{padding:34px 0}.toggle button{font-size:13px;padding:6px 9px}.jump{gap:6px}.jump button{font-size:13px;padding:6px 9px}
+ #bigPlan{font-size:13px}#focusText{min-height:0}#model article{order:-1}.levels{padding:35px 0}.tools .solid{padding:8px 14px}footer{gap:14px}
+}
+@media(max-width:390px){.toggle button{padding:6px}.tools{gap:9px}.tools .solid{padding:8px}nav,.links{gap:12px}#bigPlan{margin-left:7px}}
+@media print{.dark,#water{background:white!important;color:black}.dark *{color:black!important}nav,.tools,footer,.download,.jump,#pin{display:none!important}figure,.spread,.levels{break-inside:avoid}.spread{padding:15px 0}.intro{display:block}.hero img{max-height:54vh}}
+#crop{width:min(94vw,1100px);max-height:80vh;background:white}
+@media(min-width:801px){
+.pick{padding:8px 0}.pick strong{font-size:20px}.deck{margin-bottom:16px}
+}
+@media(max-width:800px){
+ .pick strong{display:block;font-size:clamp(12px,3.55vw,18px);letter-spacing:0}
+ .pick{min-width:0}.jump{gap:4px}.jump button{padding:6px 7px}
+}
+@media(max-width:360px){.tools{gap:10px;font-size:12px}.tools .solid{padding:7px}.pick strong{font-size:12px}}
+</style></head>
+<body id="top">
+<div class="dark"><div class="wrap">
+<nav><a class="logo" href="#top" aria-label="见山酒店首页"><svg viewBox="0 0 56 42" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 31a23 23 0 1 1 46 0M0 32h56M11 38h34M0 27l16-12 13 9 10-7 17 10M13 23l4-3 9 7h12"/></svg>见山<span>酒店</span></a>
+<div class="links"><a href="#plans">平面</a><a href="#model">窗席模型</a><a href="#water">两层观庭</a></div></nav>
+<main class="intro">
+<figure class="hero">
+<button class="photo" id="open-photo" aria-label="放大作者洗图"><img id="cover" width="4608" height="3552" alt="主院石桥沿水面接近树洲" src="views/court.jpg" fetchpriority="high"></button>
+<figcaption><span id="caption" aria-live="polite">主院秋景　·　作者洗图</span><a href="views/court.jpg" id="original" target="_blank" rel="noopener">查看原尺寸 ↗</a></figcaption></figure>
+<aside><div class="bio"><div class="title">信阳 · 南湾湖　<span class="mono">N39</span></div>
+<h1>见山酒店</h1><p class="deck">从树洲边的石桥，到餐厅窗前的一席。沿五个视点，看庭院如何进入室内。</p></div>
+<div class="picks" aria-label="选择作者洗图">
+<button class="pick" aria-pressed="true"><span class="mono">01</span><span><strong>主院秋景</strong><small>贴水石桥、树洲与二层弧廊</small></span></button>
+<button class="pick" aria-pressed="false"><span class="mono">02</span><span><strong>餐厅全景</strong><small>从餐区看临窗座位和庭院</small></span></button>
+<button class="pick" aria-pressed="false"><span class="mono">03</span><span><strong>临窗双席</strong><small>并坐窗案、吊灯与窗外花带</small></span></button>
+<button class="pick" aria-pressed="false"><span class="mono">04</span><span><strong>书院茶庭</strong><small>石径、低坐台与镜池</small></span></button>
+<button class="pick" aria-pressed="false"><span class="mono">05</span><span><strong>雨中鸟瞰</strong><small>从屋脊读到水庭和远山</small></span></button>
+</div>
+<div class="tools"><button class="solid" id="open-board">看 SU 对照</button><a href="#plans" id="locate">在平面上看</a><a href="#model">看局部模型</a></div></aside>
+</main></div></div>
+<section class="wrap spread" id="plans">
+<article><div class="tag">N39　/　PLAN</div><h2>从平面找到视点</h2>
+<p>首层围绕主院布置八间客房，二层十六间。切换框架和布置，可以看见二层曲廊怎样连接两翼。</p>
+<div class="jump" aria-label="在首层定位"><button aria-pressed="true">主院桥头</button><button aria-pressed="false">餐厅</button><button aria-pressed="false">窗席</button><button aria-pressed="false">茶庭</button><button aria-pressed="false">鸟瞰</button></div>
+<div id="focusText" aria-live="polite"></div>
+<div class="download"><a id="backScene" href="#top">看这处效果图 ↑</a><a href="plans/n39.dxf" download>下载两层 DXF ↓</a></div>
+</article>
+<figure>
+<div class="toggle" aria-label="选择图纸"><button data-key="gf" aria-pressed="true">首层布置</button><button data-key="gf-shell">首层框架</button><button data-key="upper">二层布置</button><button data-key="upper-shell">二层框架</button><a id="bigPlan" target="_blank" rel="noopener" href="plans/gf.png">高清图 ↗</a></div>
+<div class="sheet">
+<img src="plans/gf.png" alt="首层布置" id="drawing" width="4800" height="2936">
+<svg id="trace" hidden viewBox="0 0 4800 2936" aria-hidden="true"><polyline id="path" points="" fill="none" stroke="white" stroke-width="32" stroke-linejoin="round" stroke-linecap="round"/><use href="#path" id="inkline"/></svg>
+<span id="pin" aria-hidden="true"></span></div>
+<figcaption id="planNote" class="note">圆点标示视点的大致位置。定位只显示在首层布置图上。</figcaption>
+</figure>
+</section>
+<section class="wrap spread" id="model">
+<figure><button data-enlarge="餐厅南窗 · 随包局部模型的剖开鸟瞰"><img width="1800" height="1200" loading="lazy" src="study/cutaway.png" alt="餐厅窗案、石桌、玻璃屏与花庭的可编辑范围"></button>
+<figcaption class="note">随包局部模型的剖开鸟瞰。用同一份几何数据在 Blender 中渲染，敞开顶面以查看窗内外的位置关系。点击图片可放大。</figcaption></figure>
+<article><div class="tag">N39　/　SKETCHUP</div>
+<h2>先坐下，再看窗外</h2>
+<p>在窗前，餐盘、横向窗案和花带形成近景。坐在室内时，景墙挡住一部分地面，树冠越过墙顶。向后退到餐区，再检查座椅退出后，身后还够不够走。</p>
+<p class="note">局部模型保留两组双人窗案、双人石桌、六把椅子、玻璃屏和窗外的浅池石岸。可在 SketchUp 中切换机位，检查餐具、窗框和树干的位置。</p>
+<a class="ink" href="model/window.skp" download>下载窗席局部 SKP　8.2 MB ↓</a>
+<p class="fine">12 组构件，4 个场景。整店和远山留在原项目中。</p></article>
+</section>
+<section id="water"><div class="wrap levels">
+<article><div class="tag">N38 → N39　/　COURTYARD</div>
+<h2>两层看同一座水亭</h2>
+<p>保留南廊的斜干罗汉松，调低或挪开七块石头，重植十丛湿生植物。主院连通水面从约 245.38 ㎡ 扩到 265.59 ㎡。</p>
+<p class="note">从一层坐槛和二层曲廊分别看同一根亭柱。两处眼点相差 4.01 米，近处树冠、水面和檐口在画面里的位置也跟着变了。</p></article>
+<button data-enlarge="两层观庭 · N39 整店实模复核"><img src="study/levels.jpg" width="3120" height="1550" id="levels-img" alt="一层南廊坐看与二层曲廊俯看同一根亭柱的实模对照" loading="lazy"></button>
+</div></section>
+<div class="dark"><footer class="wrap"><span>见山酒店　·　项目作者设计与洗图</span><a href="guide.md">案例说明与来源</a><a href="#top">回到五处视点 ↑</a></footer></div>
+<dialog id="zoom"><header><span id="zt"></span><button aria-label="关闭" id="close">×</button><a id="large" href="views/court.jpg" target="_blank" rel="noopener">原尺寸 ↗</a></header><img id="zi" alt=""><svg id="crop" viewBox="2000 1940 1050 645" hidden role="img" aria-label="书院后庭放大平面"><image href="plans/gf.png" width="4800" height="2936"/></svg></dialog>
+<script>
+const $=id=>document.getElementById(id), buttons=s=>Array.from(document.querySelectorAll(s))
+const shots=[
+ {file:"court",title:"主院秋景",action:"看 SU 对照",board:"study/court.jpg",eye:[38.57,30.85],text:"站在西岸桥头，石板路通向树洲。先看贴水小路，再沿树干找到二层弧廊，检查桥头能否看清转折。"},
+ {file:"dining",title:"餐厅全景",action:"看 SU 对照",board:"study/dining.jpg",eye:[89.3,12.88],text:"从餐区看窗席和通往南廊的出口。橙线是窗席到南廊的模型检查路线，约 23.95 米。"},
+ {file:"window",title:"临窗双席",action:"对照窗席模型",board:"study/window.png",label:"窗席局部 · 同源模型预览",eye:[88.17,9.28],text:"从两组餐桌后方看向花庭，检查两盏吊灯、四把椅子和窗框的位置。随包 SKP 的第一个场景保留了这个方向。"},
+ {file:"tea",title:"书院茶庭",action:"放大茶庭平面",board:"plans/gf.png",label:"书院茶庭 · 首层布置局部",eye:[56.45,65.85],text:"沿书院后墙找到低坐台，顺着细长的镜池看向枫树。座位、石径与花带顺着墙面展开，留出沿池通行的空间。"},
+ {file:"bird",title:"雨中鸟瞰",action:"看两层观庭",board:"study/levels.jpg",label:"主水庭 · 一层和二层的实模视点",eye:[69.1,20],text:"圆点表示高空机位在首层的投影。切到二层布置，沿弧廊找到两端的接点，再对照雨中的屋面和桥下水庭。"}
+]
+const captions={"gf":"圆点为视点示意，按首层图纸原有方向定位。","gf-shell":"保留墙、柱、门窗和楼梯。框架与布置的取景范围不同。","upper":"沿弧形回廊查看客房与主院的关系。观庭机位见下方实模对照。","upper-shell":"二层纯框架。与布置图对读，区分建筑边界和家具。"}
+const dims={"gf":2936,"gf-shell":3035,"upper":3377,"upper-shell":3377}
+const picks=buttons(".pick"),jump=buttons(".jump button"),toggles=buttons(".toggle button")
+let index=0,layer="gf"
+const toPage=([x,y])=>[2400-(x-56)*32.14285714,1468+(y-41)*32.14285714]
+const route=[[89.915, 8.615], [89.74, 8.79], [89.53, 9.455], [89.53, 10.75], [88.445, 11.835], [87.64, 12.08], [87.01, 12.71], [86.975, 15.755], [86.59, 16.175], [86.59, 18.415], [83.8, 18.5], [79.55, 18.5], [74.0, 18.5]]
+function updateSheet(){
+ const [x,y]=toPage(shots[index].eye)
+ $("pin").hidden=layer!=="gf";$("pin").style.left=x/48+"%";$("pin").style.top=y/29.36+"%"
+ $("trace").toggleAttribute("hidden",layer!=="gf"||index!==1)
+ $("planNote").textContent=captions[layer]
+ $("focusText").textContent=layer==="gf"?shots[index].text:layer==="gf-shell"?"在框架上辨认主院和餐厅的开口。选上方的空间名可回到首层布置。":"二层客房沿两翼和连廊展开。要看五个视点，请选上面的空间名。"
+ $("backScene").hidden=layer!=="gf"
+ jump.forEach((b,j)=>b.setAttribute("aria-pressed",j===index&&layer==="gf"))
+}
+function plan(id){
+ layer=id
+ toggles.forEach(b=>{b.setAttribute("aria-pressed",b.dataset.key===id);if(b.dataset.key===id)$("drawing").alt=b.innerText})
+ const src="plans/"+id+".png";$("bigPlan").href=src;$("drawing").height=dims[id];$("drawing").src=src
+ updateSheet()
+}
+function choose(i){
+ index=i;const v=shots[i],src="views/"+v.file+".jpg";$("open-board").textContent=v.action
+ $("cover").src=src;$("cover").alt=v.title;$("original").href=src;$("caption").textContent=v.title+"　·　作者洗图"
+ picks.forEach((b,j)=>b.setAttribute("aria-pressed",i===j))
+ plan("gf")
+}
+function show(file,label){
+ const tea=file==="plans/gf.png";$("crop").toggleAttribute("hidden",!tea);$("zi").hidden=tea; $("large").textContent=tea?"整层图 ↗":"原尺寸 ↗"
+ $("zi").src=file;$("zi").alt=label;$("zt").textContent=label;$("large").href=file;$("zoom").showModal()
+}
+$("close").onclick=()=>$("zoom").close()
+$("zoom").onclick=e=>{if(e.target===$("zoom"))$("zoom").close()}
+$("open-photo").onclick=()=>show($("cover").src,shots[index].title+" · 作者洗图")
+$("open-board").onclick=()=>show(shots[index].board,shots[index].label||shots[index].title+" · 上为 SU，下为洗图")
+buttons("[data-enlarge]").forEach(b=>b.onclick=()=>show(b.querySelector("img").src,b.dataset.enlarge))
+picks.forEach((b,i)=>b.onclick=()=>choose(i));jump.forEach((b,i)=>b.onclick=()=>choose(i))
+toggles.forEach(b=>b.onclick=()=>plan(b.dataset.key))
+$("locate").onclick=()=>plan("gf")
+$("path").setAttribute("points",route.map(q=>toPage(q).join(",")).join(" "))
+const stroke=$("path").cloneNode();stroke.removeAttribute("id");stroke.setAttribute("stroke","#ae4a23");stroke.setAttribute("stroke-width","19");$("inkline").replaceWith(stroke)
+choose(0)
+</script></body></html>

@@ -1,0 +1,84 @@
+见山酒店 · 案例素材说明
+
+见山酒店项目作者完成设计与效果图洗图。
+以下为整店模型与项目画面所用素材的署名记录。随包窗席局部仅含其中部分素材，不含独立贴图库。
+
+见山酒店 N39｜新增水湾、石涵、窗、茶器、雨廊、壁龛与后山坡肩为项目建模。沿用资产的署名如下。
+
+见山酒店 N38｜松下花径与东塘疏岸
+新植床、山绣球、落新妇和马兰等新增几何为项目原创。沿用的植物母本、扫描石及表面贴图见历版署名。
+
+见山酒店 N37｜廊下转庭与临水歇脚
+本版沿用以下贴图、植物和石材原型，重新设计铺石、歇脚处和种植边缘。
+
+见山酒店 N36｜窗边花径与隔水树影
+窗前种植及铺地按坐席视线重排。沿用模型内可编辑的植物、石材原型与已有贴图，原素材署名随附。
+
+见山酒店 N35｜林下花汀与草砾水岸
+两处草砾贴图依据模型中草地、苔地及砾床的原有纹理和贴图坐标制作。岸石、灌木与宿根沿用 N34 内嵌原型。
+
+见山酒店 N34｜花汀叠石与窗前借景
+窗庭罗汉松、南天竹、龟甲冬青、杜鹃、黑苔草、三孔湖石、石坪拼花及石子收边为项目自建。继用 Poly Haven CC0 的岩石网格与青砾扫描，来源 https://polyhaven.com/a/rock_moss_set_01 和 https://polyhaven.com/a/gravel_stones 。组件按场地米制坐标落地。
+
+见山酒店 N33｜东塘林汀与四季花庭
+新增 Poly Haven CC0 原始网格、颜色图集和透明叶缘。披针叶中层 https://polyhaven.com/a/shrub_02 ，青穗草 https://polyhaven.com/a/shrub_03 ，低层细花酢浆草 https://polyhaven.com/a/shrub_sorrel_01 。采集者 Rico Cilliers。真实米制原株经组团，贴图随 SU 文件保存。
+
+见山酒店 N32｜花境漏墙与镜水庭院
+本版增补虎耳草与金钱石菖蒲的项目自建株型，细竹、文竹、蕨、玉簪等沿用项目已署名的组件。水面、池底和园墙按项目坐标建模。沿用素材及许可列于下文。
+
+见山酒店 N31｜窗席花庭与林下茶院
+
+本版新增的文竹、溪荪、苔草、麦冬、栀子、玉簪株形及花序按项目尺度原创建模。草叶与花被条纹为原创纹理。玉簪叶面沿用 Alpsdake 拍摄的叶片与既有 UV 标定，署名及 CC BY-SA 3.0 许可见下。
+
+见山酒店 N30｜弧檐水院与大堂植物庭
+
+二层弧廊、偏脊半亭、楼梯、植物展庭和候坐组合按本项目空间建模。两款预氧化钛锌板贴图为项目原创，纹理重复尺度 0.72 × 1.28 米。木、石、枝叶沿用项目内已署名素材，其中北岸青叶沿用同一许可、同一 UV 进行调色。
+
+见山酒店 N29｜光庭茶席与临水借景
+
+庭中浅砾、苔岸和石钵沿用项目已署名的照片与扫描石，按本版实物尺寸重新排纹。圆庭天井、茶席灯具、木窗案、竖棱玻璃、洲桥均为本项目新建几何。
+
+见山酒店 N28 ｜ 材质来源与尺度
+
+以下采集图用于模型的真实底色与纹理。设计调色、木作顺纹排布、木口与石板分缝在本项目中完成。
+White Plaster 02 ｜ Rob Tuytel，Poly Haven，CC0，原采集面 1.00 × 1.00 m。庭墙雨白，室内偏暖。https://polyhaven.com/a/white_plaster_02
+Walnut Veneer ｜ Jenelle van Heerden，Poly Haven，CC0，原采集面 1.80 × 1.80 m。深烟棕及暖胡桃两种饰面。https://polyhaven.com/a/walnut_veneer
+Granite Tile ｜ Charlotte Baglioni，Poly Haven，CC0，原采集面 2.30 × 2.30 m。截取单石石理后镜接，设计重复宽 0.55 m。https://polyhaven.com/a/granite_tile
+许可：https://polyhaven.com/license
+
+见山酒店 N26 ｜ 素材署名
+
+西岸玉簪
+
+摄影作品《Hosta sieboldiana leaf》，Alpsdake 摄，2013 年 6 月 25 日。
+原作：https://commons.wikimedia.org/wiki/File:Hosta_sieboldiana_leaf.JPG
+原作与衍生叶片贴图均采用 Creative Commons 署名—相同方式共享 3.0 未本地化版本（CC BY-SA 3.0）。
+许可：https://creativecommons.org/licenses/by-sa/3.0/
+
+见山酒店项目将原照缩小至 1280 × 800 像素，调整曝光和青绿色调，再按原叶片的轮廓和叶脉做连续 UV 映射。七丛玉簪共用三个独立建模的母株。衍生贴图的作者与许可也写在 JPEG 文件属性里。
+
+模型材质名：N26 玉簪实叶 · Alpsdake CC BY-SA 3.0
+衍生贴图留在原始项目档案中。
+
+N26 新引入的 CC0 素材
+
+• 屋面灰陶瓦：Rob Tuytel，Grey Roof Tiles，Poly Haven。项目用实拍材质重新调色，并沿各屋面坡向铺设。
+  https://polyhaven.com/a/grey_roof_tiles
+• 客房绢本山水：米友仁《云山图》，1130 年，克利夫兰艺术博物馆藏，馆藏号 1933.220，Purchase from the J. H. Wade Fund。模型采用馆方开放图像。
+  https://www.clevelandart.org/art/1933.220
+
+N26 园林复用的项目扫描素材
+
+• Rock Moss Set 01，Poly Haven。用于卧石、石矶及保留岩石的苔色表面。
+  https://polyhaven.com/a/rock_moss_set_01
+• Fern 02，Poly Haven。用于洲上、岸脚、门后及后山林径的林下蕨。
+  https://polyhaven.com/a/fern_02
+• Gravel Stones，Amal Kumar，Poly Haven。用于主院洲岸湿砾向苔地过渡的贴图。
+  https://polyhaven.com/a/gravel_stones
+• Tree Small 02，Poly Haven。洲尾低树沿用项目中已配准的树干、枝叶与内冠组件。
+  https://polyhaven.com/a/tree_small_02
+
+Poly Haven 官方许可：https://polyhaven.com/license
+CC0 1.0 Universal：https://creativecommons.org/publicdomain/zero/1.0/
+
+N27 继承上列素材。新增茶器、茶样、餐饮后场、木石构件及山林群落均在项目内建模；林叶沿用 Poly Haven tree_small_02（CC0）。
